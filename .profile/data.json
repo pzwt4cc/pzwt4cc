@@ -1,7 +1,7 @@
 {
- "key": "e894295b",
+ "key": "ae571d2b",
  "stars": 4,
- "contributions": 746,
+ "contributions": 750,
  "repos": 54,
  "followers": 2,
  "languages": [
@@ -116,7 +116,7 @@
     "today": false
    },
    {
-    "c": 0,
+    "c": 2,
     "day": 30,
     "today": true
    },
@@ -128,38 +128,71 @@
   ]
  ],
  "streak": {
-  "current": 4,
+  "current": 5,
   "longest": 14
  },
  "pins": [
   {
    "name": "mithril-viewer",
    "url": "https://github.com/pzwt4cc/mithril-viewer",
-   "text": "",
+   "text": "Fast, minimal GPU-accelerated image viewer for Linux (Wayland & X11)",
    "fork": false,
    "stars": 0,
    "language": "Rust",
-   "topics": []
+   "topics": [
+    "appimage",
+    "arch-linux",
+    "hyprland",
+    "image-viewer",
+    "linux",
+    "minimalist",
+    "rust",
+    "sway",
+    "wayland",
+    "x11"
+   ]
   },
   {
    "name": "nulla",
    "url": "https://github.com/pzwt4cc/nulla",
-   "text": "",
+   "text": "Minimalist, fast cross-platform text and config editor",
    "fork": false,
    "stars": 2,
    "language": "QML",
-   "topics": []
+   "topics": [
+    "arch-linux",
+    "cpp",
+    "linux",
+    "material-design",
+    "minimalist",
+    "pywal",
+    "qml",
+    "qt6",
+    "rust",
+    "text-editor"
+   ]
   }
  ],
  "all": [
   {
    "name": "nulla",
    "url": "https://github.com/pzwt4cc/nulla",
-   "text": "",
+   "text": "Minimalist, fast cross-platform text and config editor",
    "fork": false,
    "stars": 2,
    "language": "QML",
-   "topics": []
+   "topics": [
+    "arch-linux",
+    "cpp",
+    "linux",
+    "material-design",
+    "minimalist",
+    "pywal",
+    "qml",
+    "qt6",
+    "rust",
+    "text-editor"
+   ]
   },
   {
    "name": "dotfiles",
@@ -236,11 +269,22 @@
   {
    "name": "mithril-viewer",
    "url": "https://github.com/pzwt4cc/mithril-viewer",
-   "text": "",
+   "text": "Fast, minimal GPU-accelerated image viewer for Linux (Wayland & X11)",
    "fork": false,
    "stars": 0,
    "language": "Rust",
-   "topics": []
+   "topics": [
+    "appimage",
+    "arch-linux",
+    "hyprland",
+    "image-viewer",
+    "linux",
+    "minimalist",
+    "rust",
+    "sway",
+    "wayland",
+    "x11"
+   ]
   },
   {
    "name": "edu-m5-task3",
