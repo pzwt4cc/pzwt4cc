@@ -1,5 +1,5 @@
 {
- "key": "a9893c69",
+ "key": "d143cf9e",
  "stars": 4,
  "contributions": 775,
  "repos": 57,
@@ -187,6 +187,15 @@
     "rust",
     "text-editor"
    ]
+  },
+  {
+   "name": "sonora-android",
+   "url": "https://github.com/pzwt4cc/sonora-android",
+   "text": "Unofficial Android port of Sonora",
+   "fork": true,
+   "stars": 0,
+   "language": "Rust",
+   "topics": []
   }
  ],
  "all": [
