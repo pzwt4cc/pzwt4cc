@@ -1,5 +1,5 @@
 {
- "key": "7dc1568b",
+ "key": "1c725a2b",
  "stars": 4,
  "contributions": 793,
  "repos": 58,
@@ -173,12 +173,21 @@
    "url": "https://github.com/pzwt4cc/sonora-android",
    "text": "Unofficial Android port of Sonora",
    "fork": true,
-   "stars": 1,
+   "stars": 2,
    "language": "Rust",
    "topics": []
   }
  ],
  "all": [
+  {
+   "name": "sonora-android",
+   "url": "https://github.com/pzwt4cc/sonora-android",
+   "text": "Unofficial Android port of Sonora",
+   "fork": true,
+   "stars": 2,
+   "language": "Rust",
+   "topics": []
+  },
   {
    "name": "nulla",
    "url": "https://github.com/pzwt4cc/nulla",
@@ -206,15 +215,6 @@
    "fork": false,
    "stars": 2,
    "language": "Shell",
-   "topics": []
-  },
-  {
-   "name": "sonora-android",
-   "url": "https://github.com/pzwt4cc/sonora-android",
-   "text": "Unofficial Android port of Sonora",
-   "fork": true,
-   "stars": 1,
-   "language": "Rust",
    "topics": []
   },
   {
