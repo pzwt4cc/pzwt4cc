@@ -1,7 +1,7 @@
 {
   "version": 1,
   "login": "pzwt4cc",
-  "seed": "#2E86AB",
+  "seed": "#F13236",
   "seedFromAvatar": true,
   "scheme": "vibrant",
   "motion": true,
@@ -24,7 +24,7 @@
     "name": "pzwt4cc",
     "subtitle": "Tinkering with Linux, the web, and whatever comes next.",
     "typing": true,
-    "avatarShape": "cookie12",
+    "avatarShape": "sunny",
     "chips": [
       {
         "icon": "brand:archlinux",
