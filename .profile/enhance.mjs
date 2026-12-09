@@ -203,6 +203,15 @@ function compactProjectSvg(svg) {
   out = out.replace('translate(362.0 48.0)', 'translate(364.0 48.0)');
   out = out.replace('x="24.0" y="116.0"', 'x="82.0" y="47.0"');
   out = out.replace('font-size:23px;font-weight:650;', 'font-size:21px;font-weight:650;');
+  out = out.replace(
+    /<rect x="([0-9.]+)" y="98" width="([0-9.]+)" height="22" rx="11"([^>]*)><text x="([0-9.]+)" y="113\.0"/g,
+    (_, rx, rw, rest, tx) => {
+      const oldRx = parseFloat(rx);
+      const oldTx = parseFloat(tx);
+      const shift = 58 - (oldRx - 34) * (1 - 21 / 23);
+      return `<rect x="${(oldRx + shift).toFixed(1)}" y="29" width="${rw}" height="22" rx="11"${rest}><text x="${(oldTx + shift).toFixed(1)}" y="44.0"`;
+    },
+  );
   out = out.replace('y="142.0"', 'y="86.0"');
   out = out.replace('font-size:15px;font-weight:400;', 'font-size:14.5px;font-weight:400;');
   out = out.replace('y="163.0"', 'y="105.0"');

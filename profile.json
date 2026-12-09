@@ -116,8 +116,7 @@
     "repos": [
       "mithril-viewer",
       "nulla",
-      "arabellity",
-      "Lirel"
+      "sonora-android"
     ],
     "overrides": {
       "mithril-viewer": {
@@ -130,15 +129,10 @@
         "icon": "edit_square",
         "shape": "clover"
       },
-      "arabellity": {
-        "text": "Wayland terminal emulator in x86-64 NASM assembly",
-        "icon": "terminal",
+      "sonora-android": {
+        "text": "Unofficial Android port of Sonora",
+        "icon": "music_note",
         "shape": "sunny"
-      },
-      "Lirel": {
-        "text": "Local photo & video converter in Rust with Slint GUI",
-        "icon": "photo_camera",
-        "shape": "clover"
       }
     },
     "empty": "No description yet.",

@@ -10,7 +10,7 @@
 
 <a href="https://github.com/pzwt4cc/mithril-viewer"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-mithril-viewer-dark.svg"><img src="assets/project-mithril-viewer-light.svg" width="49%" alt="mithril-viewer"></picture></a>&nbsp;<a href="https://github.com/pzwt4cc/nulla"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-nulla-dark.svg"><img src="assets/project-nulla-light.svg" width="49%" alt="nulla"></picture></a>
 
-<a href="https://github.com/pzwt4cc/arabellity"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-arabellity-dark.svg"><img src="assets/project-arabellity-light.svg" width="49%" alt="arabellity"></picture></a>&nbsp;<a href="https://github.com/pzwt4cc/Lirel"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-lirel-dark.svg"><img src="assets/project-lirel-light.svg" width="49%" alt="Lirel"></picture></a>
+<a href="https://github.com/pzwt4cc/sonora-android"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-sonora-android-dark.svg"><img src="assets/project-sonora-android-light.svg" width="49%" alt="sonora-android"></picture></a>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="100%" alt="GitHub activity"></picture>
 
