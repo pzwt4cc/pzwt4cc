@@ -8,9 +8,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img src="assets/stack-light.svg" width="100%" alt="Tech &amp; Tools"></picture>
 
-<a href="https://github.com/pzwt4cc/mithril-viewer"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-mithril-viewer-dark.svg"><img src="assets/project-mithril-viewer-light.svg" width="49%" alt="mithril-viewer"></picture></a>&nbsp;<a href="https://github.com/pzwt4cc/nulla"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-nulla-dark.svg"><img src="assets/project-nulla-light.svg" width="49%" alt="nulla"></picture></a>
-
-<a href="https://github.com/pzwt4cc/sonora-android"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-sonora-android-dark.svg"><img src="assets/project-sonora-android-light.svg" width="49%" alt="sonora-android"></picture></a>
+<a href="https://github.com/pzwt4cc/mithril-viewer"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-mithril-viewer-dark.svg"><img src="assets/project-mithril-viewer-light.svg" width="32.4%" alt="mithril-viewer"></picture></a>&nbsp;<a href="https://github.com/pzwt4cc/nulla"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-nulla-dark.svg"><img src="assets/project-nulla-light.svg" width="32.4%" alt="nulla"></picture></a>&nbsp;<a href="https://github.com/pzwt4cc/sonora-android"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-sonora-android-dark.svg"><img src="assets/project-sonora-android-light.svg" width="32.4%" alt="sonora-android"></picture></a>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="100%" alt="GitHub activity"></picture>
 

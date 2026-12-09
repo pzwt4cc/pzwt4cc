@@ -1,5 +1,7 @@
 import { setDefaultResultOrder } from "node:dns";
+import { setDefaultAutoSelectFamily } from "node:net";
 setDefaultResultOrder("ipv4first");
+setDefaultAutoSelectFamily?.(false);
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { PNG } from "pngjs";
@@ -61,6 +63,43 @@ const STAT_ICONS = {
 
 function esc(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function approxWidth(s, size) {
+  let w = 0;
+  for (const ch of s) {
+    if ("iljtfrI1.,:;|! ".includes(ch)) w += 0.34;
+    else if ("mwMWGOQ@#%".includes(ch)) w += 0.78;
+    else if (ch >= "A" && ch <= "Z") w += 0.64;
+    else w += 0.54;
+  }
+  return w * size;
+}
+
+function wrapWords(text, size, maxW, maxLines = 2) {
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  const lines = [];
+  let cur = "";
+  for (const word of words) {
+    const trial = cur ? `${cur} ${word}` : word;
+    if (approxWidth(trial, size) <= maxW || !cur) {
+      cur = trial;
+    } else {
+      lines.push(cur);
+      cur = word;
+    }
+  }
+  if (cur) lines.push(cur);
+  if (lines.length > maxLines) {
+    lines.length = maxLines;
+    let last = lines[maxLines - 1];
+    while (approxWidth(last + "…", size) > maxW && last.includes(" ")) {
+      last = last.slice(0, last.lastIndexOf(" "));
+    }
+    lines[maxLines - 1] = last + "…";
+  }
+  return lines;
 }
 
 function shapePath(kind, cx, cy, r) {
@@ -185,41 +224,84 @@ function compactStackSvg(svg) {
   return out;
 }
 
-function compactProjectSvg(svg) {
-  if (!svg.includes('height="232"')) return svg;
-  let out = svg;
-  out = out.replace('width="412" height="232" viewBox="0 0 412 232"', 'width="412" height="148" viewBox="0 0 412 148"');
-  out = out.replace('<rect width="412" height="232"', '<rect width="412" height="148"');
-  const arrowIdx = out.indexOf('<circle cx="372" cy="40"');
-  const bgEnd = out.indexOf('<g class="pop"');
-  if (bgEnd !== -1 && arrowIdx !== -1) {
-    const pre = out.slice(0, bgEnd);
-    const badge = out.slice(bgEnd, arrowIdx);
-    const post = out.slice(arrowIdx);
-    out = pre + `<g transform="translate(46 40) scale(0.76) translate(-52 -52)">${badge}</g>` + post;
+function buildCompactProject3Svg(svg, profile, data) {
+  if (!svg.includes('width="412" height="232"')) return svg;
+
+  const titleMatch = svg.match(/<title>([^<]+)<\/title>/);
+  const repoName = titleMatch ? titleMatch[1] : "";
+  const repoData = (data.all || []).find((r) => r.name === repoName) || (data.pins || []).find((r) => r.name === repoName);
+  const override = profile.projects?.overrides?.[repoName] || {};
+
+  const styleMatch = svg.match(/<style>([\s\S]*?)<\/style>/);
+  const styleTag = styleMatch ? styleMatch[0] : "";
+  const bgMatch = svg.match(/<rect width="412" height="232" rx="28" fill="([^"]+)"/);
+  const cardBg = bgMatch ? bgMatch[1] : "#212b31";
+
+  const arrowIdx = svg.indexOf('<circle cx="372" cy="40"');
+  const bgEnd = svg.indexOf('<g class="pop"');
+  const badgeMarkup = bgEnd !== -1 && arrowIdx !== -1 ? svg.slice(bgEnd, arrowIdx) : "";
+
+  const arrowCircleMatch = svg.match(/<circle cx="372" cy="40" r="18" fill="([^"]+)"\/>/);
+  const arrowBg = arrowCircleMatch ? arrowCircleMatch[1] : "#2c363c";
+  const arrowPathMatch = svg.match(/<circle[^>]+><path d="([^"]+)" fill="([^"]+)" transform="translate\(362\.0 50\.0\)/);
+
+  const titleStyleMatch = svg.match(/<text x="24\.0" y="116\.0" fill="([^"]+)"[^>]*animation-delay:([^;]+);[^>]*>/);
+  const titleColor = titleStyleMatch ? titleStyleMatch[1] : "#d9e4ec";
+  const titleDelay = titleStyleMatch ? titleStyleMatch[2] : "0.10s";
+
+  const forkMatch = svg.match(/<g class="pop" style="animation-delay:([^"]+)"><rect x="[0-9.]+" y="98" width="([0-9.]+)" height="22" rx="11" fill="([^"]+)"\/><text x="[0-9.]+" y="113\.0" fill="([^"]+)"[^>]*>([^<]+)<\/text><\/g>/);
+
+  const descStyleMatch = svg.match(/<text x="24\.0" y="142\.0" fill="([^"]+)"[^>]*animation-delay:([^;]+);[^>]*>/);
+  const descColor = descStyleMatch ? descStyleMatch[1] : "#bbc8d2";
+  const descDelay = parseFloat((descStyleMatch ? descStyleMatch[2] : "0.18s").replace("s", ""));
+
+  const langMatch = svg.match(/<g class="pop" style="animation-delay:([^"]+)"><rect x="24" y="184" width="([0-9.]+)" height="28" rx="10" fill="([^"]+)"\/><text x="38\.0" y="202\.7" fill="([^"]+)"[^>]*>([^<]+)<\/text><\/g>/);
+  const starMatch = svg.match(/<g class="pop" style="animation-delay:([^"]+)"><path d="([^"]+)" fill="([^"]+)" transform="translate\([0-9.]+ 207\.0\) scale\([0-9.]+\)"\/><text x="388\.0" y="203\.0" fill="([^"]+)"[^>]*>([^<]+)<\/text><\/g>/);
+
+  const w = 272;
+  const h = 176;
+  const b = [`<rect width="${w}" height="${h}" rx="24" fill="${cardBg}"/>`];
+
+  if (badgeMarkup) {
+    b.push(`<g transform="translate(42 38) scale(0.74) translate(-52 -52)">${badgeMarkup}</g>`);
   }
-  out = out.replace('cx="372" cy="40" r="18"', 'cx="374" cy="38" r="16"');
-  out = shiftTranslateY(out, "50.0", "48.0");
-  out = out.replace('translate(362.0 48.0)', 'translate(364.0 48.0)');
-  out = out.replace('x="24.0" y="116.0"', 'x="82.0" y="47.0"');
-  out = out.replace('font-size:23px;font-weight:650;', 'font-size:21px;font-weight:650;');
-  out = out.replace(
-    /<rect x="([0-9.]+)" y="98" width="([0-9.]+)" height="22" rx="11"([^>]*)><text x="([0-9.]+)" y="113\.0"/g,
-    (_, rx, rw, rest, tx) => {
-      const oldRx = parseFloat(rx);
-      const oldTx = parseFloat(tx);
-      const shift = 58 - (oldRx - 34) * (1 - 21 / 23);
-      return `<rect x="${(oldRx + shift).toFixed(1)}" y="29" width="${rw}" height="22" rx="11"${rest}><text x="${(oldTx + shift).toFixed(1)}" y="44.0"`;
-    },
-  );
-  out = out.replace('y="142.0"', 'y="86.0"');
-  out = out.replace('font-size:15px;font-weight:400;', 'font-size:14.5px;font-weight:400;');
-  out = out.replace('y="163.0"', 'y="105.0"');
-  out = out.replace(/y="184" (width="[0-9.]+" )height="28"/g, 'y="104" $1height="26"');
-  out = out.replace(/y="202\.7"/g, 'y="121.5"');
-  out = shiftTranslateY(out, "207.0", "126.0");
-  out = out.replace('y="203.0"', 'y="122.0"');
-  return out;
+
+  b.push(`<circle cx="236" cy="36" r="15" fill="${arrowBg}"/>`);
+  if (arrowPathMatch) {
+    b.push(`<path d="${arrowPathMatch[1]}" fill="${arrowPathMatch[2]}" transform="translate(227.5 44.5) scale(0.0177)"/>`);
+  }
+
+  b.push(`<text x="20.0" y="84.0" fill="${titleColor}" text-anchor="start" style="font-size:19px;font-weight:650;animation-delay:${titleDelay};" class="up">${esc(repoName)}</text>`);
+
+  if (forkMatch) {
+    const [, fDelay, , fBg, fFg, fLabel] = forkMatch;
+    const fw = Math.max(38, Math.round(approxWidth(fLabel, 11.5) + 14));
+    const fx = Math.min(w - 20 - fw, Math.round(20 + approxWidth(repoName, 19) + 12));
+    b.push(`<g class="pop" style="animation-delay:${fDelay}"><rect x="${fx}" y="68" width="${fw}" height="20" rx="10" fill="${fBg}"/><text x="${(fx + fw / 2).toFixed(1)}" y="81.8" fill="${fFg}" text-anchor="middle" style="font-size:11.5px;font-weight:600;">${esc(fLabel)}</text></g>`);
+  }
+
+  const descText = override.text || repoData?.text || profile.projects?.empty || "";
+  const lines = wrapWords(descText, 13.5, w - 40, 2);
+  lines.forEach((line, idx) => {
+    const ly = (106 + idx * 17).toFixed(1);
+    const delay = (descDelay + idx * 0.05).toFixed(2);
+    b.push(`<text x="20.0" y="${ly}" fill="${descColor}" text-anchor="start" style="font-size:13.5px;font-weight:400;animation-delay:${delay}s;" class="up">${esc(line)}</text>`);
+  });
+
+  if (langMatch) {
+    const [, lDelay, origLw, lBg, lFg, lLabel] = langMatch;
+    const lw = (parseFloat(origLw) - 4).toFixed(1);
+    b.push(`<g class="pop" style="animation-delay:${lDelay}"><rect x="20" y="136" width="${lw}" height="24" rx="9" fill="${lBg}"/><text x="32.0" y="152.5" fill="${lFg}" text-anchor="start" style="font-size:12.5px;font-weight:500;">${esc(lLabel)}</text></g>`);
+  }
+
+  if (starMatch) {
+    const [, sDelay, sPath, sIconFill, sTxtFill, sCount] = starMatch;
+    const countW = approxWidth(sCount, 13.5);
+    const sx = (w - 20 - countW - 20).toFixed(1);
+    b.push(`<g class="pop" style="animation-delay:${sDelay}"><path d="${sPath}" fill="${sIconFill}" transform="translate(${sx} 156.5) scale(0.0185)"/><text x="${(w - 20).toFixed(1)}" y="153.0" fill="${sTxtFill}" text-anchor="end" style="font-size:13.5px;font-weight:600;">${esc(sCount)}</text></g>`);
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(repoName)}"><title>${esc(repoName)}</title>${styleTag}${b.join("")}</svg>`;
 }
 
 function buildCompactStatsSvg(p, style, data, profile, motion) {
@@ -325,12 +407,14 @@ async function runPost() {
       writeFileSync(p, compactStackSvg(readFileSync(p, "utf8")));
     } else if (name.startsWith("project-") && name.endsWith(".svg")) {
       const p = `assets/${name}`;
-      writeFileSync(p, compactProjectSvg(readFileSync(p, "utf8")));
+      writeFileSync(p, buildCompactProject3Svg(readFileSync(p, "utf8"), profile, data));
     }
   }
 
   const maksikImg = await fetchImage("https://github.com/lostvalkrie.png?size=200");
-  const avatarUri = maksikImg ? maksikImg.dataUri : null;
+  const prevMaksik = existsSync("assets/maksik-dark.svg") ? readFileSync("assets/maksik-dark.svg", "utf8") : "";
+  const prevAvaMatch = prevMaksik.match(/<image href="(data:image\/[^"]+)"/);
+  const avatarUri = maksikImg ? maksikImg.dataUri : (prevAvaMatch ? prevAvaMatch[1] : null);
   const darkPalette = palette(profile.seed, profile.scheme, true);
   const lightPalette = palette(profile.seed, profile.scheme, false);
   const motion = profile.motion !== false;
@@ -342,6 +426,13 @@ async function runPost() {
   writeFileSync("assets/maksik-light.svg", buildMaksikSvg(lightPalette, style, avatarUri, motion));
 
   let readme = readFileSync(README_PATH, "utf8");
+  const projLinkRe = /<a href="[^"]+"><picture><source media="\(prefers-color-scheme: dark\)" srcset="assets\/project-[^"]+"><img src="assets\/project-[^"]+" width="[^"]+" alt="[^"]*"><\/picture><\/a>/g;
+  const projLinks = readme.match(projLinkRe) || [];
+  if (projLinks.length === 3) {
+    const inlineRow = projLinks.map((tag) => tag.replace(/width="[^"]+"/, 'width="32.4%"')).join("&nbsp;");
+    readme = readme.replace(/(?:<a href="[^"]+"><picture><source media="\(prefers-color-scheme: dark\)" srcset="assets\/project-[^"]+"><img src="assets\/project-[^"]+" width="[^"]+" alt="[^"]*"><\/picture><\/a>(?:&nbsp;|\s*))+/, `${inlineRow}\n\n`);
+  }
+
   const creditRe = /\n*<a href="https:\/\/metawka\.github\.io\/expressive-profile\/[^"]*"><picture>[\s\S]*?<\/picture><\/a>\n*/g;
   readme = readme.replace(creditRe, "\n\n");
   const maksikRe = /\n*<a href="https:\/\/github\.com\/lostvalkrie"><picture>[\s\S]*?<\/picture><\/a>\n*/g;
