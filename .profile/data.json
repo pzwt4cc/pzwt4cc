@@ -1,7 +1,7 @@
 {
- "key": "c9632532",
+ "key": "6a9d1ed2",
  "stars": 4,
- "contributions": 794,
+ "contributions": 793,
  "repos": 58,
  "followers": 2,
  "languages": [
@@ -15,7 +15,7 @@
   ],
   [
    "JavaScript",
-   612280
+   438011
   ],
   [
    "Assembly",
@@ -27,11 +27,11 @@
   ],
   [
    "HTML",
-   182540
+   181121
   ],
   [
-   "CSS",
-   169026
+   "Python",
+   114882
   ]
  ],
  "days": [
@@ -130,11 +130,7 @@
     "day": 9,
     "today": true
    },
-   {
-    "c": 1,
-    "day": 10,
-    "today": false
-   },
+   null,
    null,
    null
   ]
