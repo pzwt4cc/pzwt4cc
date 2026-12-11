@@ -47,31 +47,6 @@
         "title": "",
         "items": [
           {
-            "icon": "brand:rust",
-            "label": "Rust"
-          },
-          {
-            "icon": "brand:qt",
-            "label": "Qt / QML"
-          },
-          {
-            "icon": "brand:wayland",
-            "label": "Wayland"
-          },
-          {
-            "icon": "brand:zedindustries",
-            "label": "Zed"
-          },
-          {
-            "icon": "brand:git",
-            "label": "Git"
-          }
-        ]
-      },
-      {
-        "title": "",
-        "items": [
-          {
             "icon": "brand:html5",
             "label": "HTML5"
           },
@@ -94,6 +69,14 @@
           {
             "icon": "brand:express",
             "label": "Express.js"
+          },
+          {
+            "icon": "brand:zedindustries",
+            "label": "Zed"
+          },
+          {
+            "icon": "brand:git",
+            "label": "Git"
           }
         ]
       }

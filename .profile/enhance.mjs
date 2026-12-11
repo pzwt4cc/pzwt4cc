@@ -209,6 +209,32 @@ function shiftTranslateY(svg, fromY, toY) {
 
 function compactStackSvg(svg) {
   if (!svg.includes('y="86.5"')) return svg;
+  const chipRe = /<g class="pop"[^>]*><rect[^>]*width="([\d.]+)"[^>]*>[\s\S]*?<\/g>/g;
+  const matches = [...svg.matchAll(chipRe)];
+  if (!matches.length) return svg;
+
+  const chipWidths = matches.map((m) => Math.max(40, parseFloat(m[1]) - 7));
+  const totalW = chipWidths.reduce((a, b) => a + b, 0) + (chipWidths.length - 1) * 6;
+  if (totalW <= 788) {
+    let x = 28;
+    let idx = 0;
+    let out = svg.replace(chipRe, (chip) => {
+      const w = chipWidths[idx++];
+      let updated = chip
+        .replace(/<rect x="[\d.]+" y="[\d.]+" width="[\d.]+" height="[\d.]+"/, `<rect x="${x.toFixed(1)}" y="78.5" width="${w.toFixed(1)}" height="35"`)
+        .replace(/transform="translate\([\d.]+ [\d.]+\)/, `transform="translate(${(x + 10.0).toFixed(1)} 87.0)`)
+        .replace(/<text x="[\d.]+" y="[\d.]+"/, `<text x="${(x + 34.5).toFixed(1)}" y="101.4"`);
+      x += w + 6;
+      return updated;
+    });
+    const hMatch = out.match(/viewBox="0 0 840 (\d+)"/);
+    const oldH = hMatch ? parseInt(hMatch[1], 10) : 188;
+    const newH = 136;
+    out = out.replace(`width="840" height="${oldH}" viewBox="0 0 840 ${oldH}"`, `width="840" height="${newH}" viewBox="0 0 840 ${newH}"`);
+    out = out.replace(`<rect width="840" height="${oldH}"`, `<rect width="840" height="${newH}"`);
+    return out;
+  }
+
   let out = svg;
   const hMatch = out.match(/viewBox="0 0 840 (\d+)"/);
   const oldH = hMatch ? parseInt(hMatch[1], 10) : 208;
