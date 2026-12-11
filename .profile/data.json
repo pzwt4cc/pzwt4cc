@@ -1,7 +1,7 @@
 {
- "key": "6053ebbf",
+ "key": "a8df119e",
  "stars": 5,
- "contributions": 790,
+ "contributions": 791,
  "repos": 56,
  "followers": 2,
  "languages": [
@@ -15,7 +15,7 @@
   ],
   [
    "JavaScript",
-   611225
+   436956
   ],
   [
    "Assembly",
@@ -27,11 +27,11 @@
   ],
   [
    "HTML",
-   180147
+   178728
   ],
   [
    "CSS",
-   164995
+   105404
   ]
  ],
  "days": [
@@ -136,7 +136,7 @@
     "today": false
    },
    {
-    "c": 1,
+    "c": 2,
     "day": 11,
     "today": true
    },
