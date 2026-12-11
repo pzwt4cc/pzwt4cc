@@ -59,14 +59,6 @@
             "label": "Wayland"
           },
           {
-            "icon": "brand:archlinux",
-            "label": "Arch Linux"
-          },
-          {
-            "icon": "brand:hyprland",
-            "label": "Hyprland"
-          },
-          {
             "icon": "brand:zedindustries",
             "label": "Zed"
           },
