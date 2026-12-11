@@ -425,7 +425,7 @@ async function runPost() {
   writeFileSync("assets/maksik-dark.svg", buildMaksikSvg(darkPalette, style, avatarUri, motion));
   writeFileSync("assets/maksik-light.svg", buildMaksikSvg(lightPalette, style, avatarUri, motion));
 
-  let readme = readFileSync(README_PATH, "utf8");
+  let readme = readFileSync(README_PATH, "utf8").replace(/<br\s*\/?>/gi, "");
   const projLinkRe = /<a href="[^"]+"><picture><source media="\(prefers-color-scheme: dark\)" srcset="assets\/project-[^"]+"><img src="assets\/project-[^"]+" width="[^"]+" alt="[^"]*"><\/picture><\/a>/g;
   const projLinks = readme.match(projLinkRe) || [];
   if (projLinks.length === 3) {
@@ -440,6 +440,11 @@ async function runPost() {
 
   const maksikTag = `<a href="https://github.com/lostvalkrie"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/maksik-dark.svg"><img src="assets/maksik-light.svg" width="100%" alt="Maksik.AI — Coding Bro"></picture></a>`;
   readme = readme.replace(/\s*<\/div>\s*$/, `\n\n${maksikTag}\n\n</div>\n`);
+  const innerMatch = readme.match(/<div align="center">\s*([\s\S]*?)\s*<\/div>/);
+  if (innerMatch) {
+    const rows = innerMatch[1].split(/\n+/).map((line) => line.trim()).filter(Boolean);
+    readme = `<div align="center">\n${rows.join("<br>\n")}\n</div>\n`;
+  }
   writeFileSync(README_PATH, readme);
 }
 

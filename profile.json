@@ -27,16 +27,12 @@
     "avatarShape": "sunny",
     "chips": [
       {
-        "icon": "brand:archlinux",
-        "label": "Arch Linux"
+        "icon": "brand:linux",
+        "label": "Linux"
       },
       {
-        "icon": "brand:hyprland",
-        "label": "Hyprland"
-      },
-      {
-        "icon": "bolt",
-        "label": "Fight the power"
+        "icon": "brand:wayland",
+        "label": "Wayland"
       }
     ]
   },

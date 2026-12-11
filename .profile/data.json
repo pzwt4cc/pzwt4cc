@@ -1,8 +1,8 @@
 {
- "key": "6cc3a15c",
+ "key": "6053ebbf",
  "stars": 5,
- "contributions": 799,
- "repos": 58,
+ "contributions": 790,
+ "repos": 56,
  "followers": 2,
  "languages": [
   [
@@ -15,7 +15,7 @@
   ],
   [
    "JavaScript",
-   443662
+   611225
   ],
   [
    "Assembly",
@@ -27,11 +27,11 @@
   ],
   [
    "HTML",
-   181121
+   180147
   ],
   [
    "CSS",
-   109435
+   164995
   ]
  ],
  "days": [
@@ -89,7 +89,7 @@
     "today": false
    },
    {
-    "c": 17,
+    "c": 7,
     "day": 2,
     "today": false
    },
@@ -136,7 +136,7 @@
     "today": false
    },
    {
-    "c": 0,
+    "c": 1,
     "day": 11,
     "today": true
    },
@@ -144,7 +144,7 @@
   ]
  ],
  "streak": {
-  "current": 1,
+  "current": 2,
   "longest": 14
  },
  "pins": [
@@ -240,24 +240,6 @@
   {
    "name": "edu-m6-task2",
    "url": "https://github.com/pzwt4cc/edu-m6-task2",
-   "text": "",
-   "fork": false,
-   "stars": 0,
-   "language": "JavaScript",
-   "topics": []
-  },
-  {
-   "name": "college-webdev-p5_3",
-   "url": "https://github.com/pzwt4cc/college-webdev-p5_3",
-   "text": "",
-   "fork": false,
-   "stars": 0,
-   "language": "JavaScript",
-   "topics": []
-  },
-  {
-   "name": "college-webdev-p5_2",
-   "url": "https://github.com/pzwt4cc/college-webdev-p5_2",
    "text": "",
    "fork": false,
    "stars": 0,
