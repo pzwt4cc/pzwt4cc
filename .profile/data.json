@@ -1,7 +1,7 @@
 {
- "key": "37ce13f8",
+ "key": "e02168d1",
  "stars": 5,
- "contributions": 793,
+ "contributions": 799,
  "repos": 56,
  "followers": 2,
  "languages": [
@@ -11,19 +11,19 @@
   ],
   [
    "QML",
-   983039
+   989716
   ],
   [
    "JavaScript",
    442543
   ],
   [
-   "Assembly",
-   240009
+   "C++",
+   247094
   ],
   [
-   "C++",
-   239386
+   "Assembly",
+   240009
   ],
   [
    "HTML",
@@ -138,13 +138,17 @@
    {
     "c": 4,
     "day": 11,
-    "today": true
+    "today": false
    },
-   null
+   {
+    "c": 6,
+    "day": 12,
+    "today": true
+   }
   ]
  ],
  "streak": {
-  "current": 2,
+  "current": 3,
   "longest": 14
  },
  "pins": [
@@ -171,7 +175,7 @@
   {
    "name": "nulla",
    "url": "https://github.com/pzwt4cc/nulla",
-   "text": "Minimalist, fast cross-platform text and config editor",
+   "text": "Minimalist, fast text & code editor in C++, Qt 6 QML, and Rust for Linux & Windows",
    "fork": false,
    "stars": 3,
    "language": "QML",
@@ -211,7 +215,7 @@
   {
    "name": "nulla",
    "url": "https://github.com/pzwt4cc/nulla",
-   "text": "Minimalist, fast cross-platform text and config editor",
+   "text": "Minimalist, fast text & code editor in C++, Qt 6 QML, and Rust for Linux & Windows",
    "fork": false,
    "stars": 3,
    "language": "QML",
