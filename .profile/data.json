@@ -1,7 +1,7 @@
 {
- "key": "e02168d1",
+ "key": "3ca8b45d",
  "stars": 5,
- "contributions": 799,
+ "contributions": 801,
  "repos": 56,
  "followers": 2,
  "languages": [
@@ -15,7 +15,7 @@
   ],
   [
    "JavaScript",
-   442543
+   444580
   ],
   [
    "C++",
@@ -35,43 +35,6 @@
   ]
  ],
  "days": [
-  [
-   {
-    "c": 2,
-    "day": 22,
-    "today": false
-   },
-   {
-    "c": 4,
-    "day": 23,
-    "today": false
-   },
-   {
-    "c": 0,
-    "day": 24,
-    "today": false
-   },
-   {
-    "c": 0,
-    "day": 25,
-    "today": false
-   },
-   {
-    "c": 54,
-    "day": 26,
-    "today": false
-   },
-   {
-    "c": 68,
-    "day": 27,
-    "today": false
-   },
-   {
-    "c": 32,
-    "day": 28,
-    "today": false
-   }
-  ],
   [
    {
     "c": 10,
@@ -141,10 +104,23 @@
     "today": false
    },
    {
-    "c": 6,
+    "c": 8,
     "day": 12,
-    "today": true
+    "today": false
    }
+  ],
+  [
+   {
+    "c": 0,
+    "day": 13,
+    "today": true
+   },
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
   ]
  ],
  "streak": {
@@ -195,22 +171,44 @@
   {
    "name": "sonora-android",
    "url": "https://github.com/pzwt4cc/sonora-android",
-   "text": "Unofficial Android port of Sonora",
+   "text": "Unofficial Android port of Sonora — native music player powered by Sonora's Rust core, Jetpack Compose, and Media3.",
    "fork": true,
-   "stars": 4,
+   "stars": 6,
    "language": "Rust",
-   "topics": []
+   "topics": [
+    "android",
+    "apk",
+    "deezer",
+    "equalizer",
+    "exoplayer",
+    "jellyfin",
+    "jetpack-compose",
+    "kotlin",
+    "lastfm",
+    "lyrics"
+   ]
   }
  ],
  "all": [
   {
    "name": "sonora-android",
    "url": "https://github.com/pzwt4cc/sonora-android",
-   "text": "Unofficial Android port of Sonora",
+   "text": "Unofficial Android port of Sonora — native music player powered by Sonora's Rust core, Jetpack Compose, and Media3.",
    "fork": true,
-   "stars": 4,
+   "stars": 6,
    "language": "Rust",
-   "topics": []
+   "topics": [
+    "android",
+    "apk",
+    "deezer",
+    "equalizer",
+    "exoplayer",
+    "jellyfin",
+    "jetpack-compose",
+    "kotlin",
+    "lastfm",
+    "lyrics"
+   ]
   },
   {
    "name": "nulla",
