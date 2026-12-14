@@ -1,7 +1,7 @@
 {
- "key": "2162a1bd",
+ "key": "95a502b2",
  "stars": 5,
- "contributions": 802,
+ "contributions": 805,
  "repos": 56,
  "followers": 2,
  "languages": [
@@ -15,7 +15,7 @@
   ],
   [
    "JavaScript",
-   444580
+   448647
   ],
   [
    "C++",
@@ -27,11 +27,11 @@
   ],
   [
    "HTML",
-   174524
+   175202
   ],
   [
    "CSS",
-   105404
+   105902
   ]
  ],
  "days": [
@@ -111,11 +111,15 @@
   ],
   [
    {
-    "c": 1,
+    "c": 4,
     "day": 13,
+    "today": false
+   },
+   {
+    "c": 0,
+    "day": 14,
     "today": true
    },
-   null,
    null,
    null,
    null,
