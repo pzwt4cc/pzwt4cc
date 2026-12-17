@@ -1,5 +1,5 @@
 {
- "key": "61221dab",
+ "key": "c865040b",
  "stars": 5,
  "contributions": 808,
  "repos": 56,
@@ -189,7 +189,7 @@
    "url": "https://github.com/pzwt4cc/sonora-android",
    "text": "Unofficial Android port of Sonora — native music player powered by Sonora's Rust core, Jetpack Compose, and Media3.",
    "fork": true,
-   "stars": 6,
+   "stars": 7,
    "language": "Rust",
    "topics": [
     "android",
@@ -211,7 +211,7 @@
    "url": "https://github.com/pzwt4cc/sonora-android",
    "text": "Unofficial Android port of Sonora — native music player powered by Sonora's Rust core, Jetpack Compose, and Media3.",
    "fork": true,
-   "stars": 6,
+   "stars": 7,
    "language": "Rust",
    "topics": [
     "android",
