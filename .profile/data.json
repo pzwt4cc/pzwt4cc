@@ -1,5 +1,5 @@
 {
- "key": "c865040b",
+ "key": "59e1102d",
  "stars": 5,
  "contributions": 808,
  "repos": 56,
@@ -133,14 +133,18 @@
    {
     "c": 0,
     "day": 17,
+    "today": false
+   },
+   {
+    "c": 0,
+    "day": 18,
     "today": true
    },
-   null,
    null
   ]
  ],
  "streak": {
-  "current": 1,
+  "current": 0,
   "longest": 14
  },
  "pins": [
