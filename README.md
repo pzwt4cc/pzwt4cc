@@ -1,0 +1,8 @@
+<div align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" width="100%" alt="Hi there, I&#x27;m pzwt4cc"></picture><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/wave-dark.svg"><img src="assets/wave-light.svg" width="100%" alt=""></picture><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img src="assets/stack-light.svg" width="100%" alt="Tech &amp; Tools"></picture><br>
+<a href="https://github.com/pzwt4cc/mithril-viewer"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-mithril-viewer-dark.svg"><img src="assets/project-mithril-viewer-light.svg" width="32.4%" alt="mithril-viewer"></picture></a>&nbsp;<a href="https://github.com/pzwt4cc/nulla"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-nulla-dark.svg"><img src="assets/project-nulla-light.svg" width="32.4%" alt="nulla"></picture></a>&nbsp;<a href="https://github.com/pzwt4cc/sonora-android"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-sonora-android-dark.svg"><img src="assets/project-sonora-android-light.svg" width="32.4%" alt="sonora-android"></picture></a><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="100%" alt="GitHub activity"></picture><br>
+<a href="https://github.com/lostvalkrie"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/maksik-dark.svg"><img src="assets/maksik-light.svg" width="100%" alt="Maksik.AI — Coding Bro"></picture></a>
+</div>

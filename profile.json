@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "login": "pzwt4cc",
+  "seed": "#F13236",
+  "seedFromAvatar": true,
+  "scheme": "vibrant",
+  "motion": true,
+  "iconFill": true,
+  "order": [
+    "hero",
+    "wave",
+    "stack",
+    "projects",
+    "stats"
+  ],
+  "hidden": [
+    "about",
+    "streak",
+    "buttons",
+    "socials"
+  ],
+  "hero": {
+    "greeting": "Hi there, I'm",
+    "name": "pzwt4cc",
+    "subtitle": "Tinkering with Linux, the web, and whatever comes next.",
+    "typing": true,
+    "avatarShape": "sunny",
+    "chips": [
+      {
+        "icon": "brand:linux",
+        "label": "Linux"
+      },
+      {
+        "icon": "brand:wayland",
+        "label": "Wayland"
+      }
+    ]
+  },
+  "about": {
+    "title": "About me",
+    "items": []
+  },
+  "stack": {
+    "title": "Tech & Tools",
+    "groups": [
+      {
+        "title": "",
+        "items": [
+          {
+            "icon": "brand:html5",
+            "label": "HTML5"
+          },
+          {
+            "icon": "brand:css",
+            "label": "CSS3"
+          },
+          {
+            "icon": "brand:javascript",
+            "label": "JavaScript"
+          },
+          {
+            "icon": "brand:react",
+            "label": "React"
+          },
+          {
+            "icon": "brand:nodedotjs",
+            "label": "Node.js"
+          },
+          {
+            "icon": "brand:express",
+            "label": "Express.js"
+          },
+          {
+            "icon": "brand:zedindustries",
+            "label": "Zed"
+          },
+          {
+            "icon": "brand:git",
+            "label": "Git"
+          }
+        ]
+      }
+    ]
+  },
+  "projects": {
+    "source": "manual",
+    "repos": [
+      "mithril-viewer",
+      "nulla",
+      "sonora-android"
+    ],
+    "overrides": {
+      "mithril-viewer": {
+        "text": "Fast, minimal GPU-accelerated image viewer for Linux",
+        "icon": "image",
+        "shape": "cookie"
+      },
+      "nulla": {
+        "text": "Minimalist code editor with a Material 3 QML UI",
+        "icon": "edit_square",
+        "shape": "clover"
+      },
+      "sonora-android": {
+        "text": "Unofficial Android port of Sonora",
+        "icon": "music_note",
+        "shape": "sunny"
+      }
+    },
+    "empty": "No description yet.",
+    "fork": "Fork"
+  },
+  "stats": {
+    "title": "GitHub activity",
+    "stars": "Stars",
+    "contributions": "Contributions",
+    "repos": "Public repos",
+    "followers": "Followers",
+    "calendar": "Last 21 days",
+    "weekdays": "SMTWTFS",
+    "languages": "Languages across repositories",
+    "showLanguages": false
+  },
+  "streak": {
+    "title": "Streak",
+    "current": "Current streak",
+    "longest": "Longest this year",
+    "days": "days"
+  },
+  "socials": {
+    "items": [],
+    "variant": "chip",
+    "fill": "tonal",
+    "shape": "soft",
+    "card": true
+  },
+  "buttons": {
+    "card": false,
+    "items": []
+  }
+}
