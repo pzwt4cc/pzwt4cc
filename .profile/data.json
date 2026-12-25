@@ -1,8 +1,8 @@
 {
- "key": "b3bb9ea9",
+ "key": "46315d97",
  "stars": 6,
- "contributions": 832,
- "repos": 56,
+ "contributions": 835,
+ "repos": 57,
  "followers": 2,
  "languages": [
   [
@@ -136,7 +136,7 @@
     "today": false
    },
    {
-    "c": 5,
+    "c": 8,
     "day": 25,
     "today": true
    },
@@ -193,7 +193,7 @@
    "url": "https://github.com/pzwt4cc/sonora-android",
    "text": "Unofficial Android port of Sonora — native music player powered by Sonora's Rust core, Jetpack Compose, and Media3.",
    "fork": true,
-   "stars": 10,
+   "stars": 11,
    "language": "Rust",
    "topics": [
     "android",
@@ -215,7 +215,7 @@
    "url": "https://github.com/pzwt4cc/sonora-android",
    "text": "Unofficial Android port of Sonora — native music player powered by Sonora's Rust core, Jetpack Compose, and Media3.",
    "fork": true,
-   "stars": 10,
+   "stars": 11,
    "language": "Rust",
    "topics": [
     "android",
@@ -278,6 +278,15 @@
     "wayland",
     "x11"
    ]
+  },
+  {
+   "name": "Ski",
+   "url": "https://github.com/pzwt4cc/Ski",
+   "text": "A fast and convinient file manager",
+   "fork": true,
+   "stars": 0,
+   "language": "Rust",
+   "topics": []
   },
   {
    "name": "edu-m6-task2",
