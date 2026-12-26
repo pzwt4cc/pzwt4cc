@@ -1,13 +1,13 @@
 {
- "key": "791a39f6",
+ "key": "c70071d8",
  "stars": 6,
- "contributions": 835,
- "repos": 57,
+ "contributions": 860,
+ "repos": 58,
  "followers": 2,
  "languages": [
   [
    "Rust",
-   1225304
+   1348482
   ],
   [
    "QML",
@@ -30,8 +30,8 @@
    175202
   ],
   [
-   "CSS",
-   105902
+   "Slint",
+   152631
   ]
  ],
  "days": [
@@ -141,14 +141,14 @@
     "today": false
    },
    {
-    "c": 0,
+    "c": 25,
     "day": 26,
     "today": true
    }
   ]
  ],
  "streak": {
-  "current": 2,
+  "current": 3,
   "longest": 14
  },
  "pins": [
@@ -282,6 +282,15 @@
     "wayland",
     "x11"
    ]
+  },
+  {
+   "name": "hakura",
+   "url": "https://github.com/pzwt4cc/hakura",
+   "text": "Lightweight native GUI app store and package manager for Arch-based Linux distributions.",
+   "fork": false,
+   "stars": 0,
+   "language": "Rust",
+   "topics": []
   },
   {
    "name": "Ski",
