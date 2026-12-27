@@ -1,17 +1,17 @@
 {
- "key": "331db7e3",
+ "key": "56505ff9",
  "stars": 7,
- "contributions": 996,
- "repos": 59,
+ "contributions": 1002,
+ "repos": 60,
  "followers": 2,
  "languages": [
   [
    "Rust",
-   1873287
+   1876485
   ],
   [
    "QML",
-   994975
+   1057640
   ],
   [
    "JavaScript",
@@ -19,7 +19,7 @@
   ],
   [
    "Svelte",
-   271254
+   272534
   ],
   [
    "C++",
@@ -31,7 +31,7 @@
   ],
   [
    "Kotlin",
-   232011
+   233479
   ]
  ],
  "days": [
@@ -111,7 +111,7 @@
   ],
   [
    {
-    "c": 6,
+    "c": 12,
     "day": 27,
     "today": true
    },
@@ -189,11 +189,11 @@
    ]
   },
   {
-   "name": "hakura",
-   "url": "https://github.com/pzwt4cc/hakura",
-   "text": "Lightweight native GUI app store and package manager for Arch-based Linux distributions.",
+   "name": "loader-no-8",
+   "url": "https://github.com/lostvalkrie/loader-no-8",
+   "text": "",
    "fork": false,
-   "stars": 0,
+   "stars": 3,
    "language": "Rust",
    "topics": []
   },
@@ -216,6 +216,15 @@
     "rust",
     "svelte"
    ]
+  },
+  {
+   "name": "hakura",
+   "url": "https://github.com/pzwt4cc/hakura",
+   "text": "Lightweight native GUI app store and package manager for Arch-based Linux distributions.",
+   "fork": false,
+   "stars": 0,
+   "language": "Rust",
+   "topics": []
   }
  ],
  "all": [
@@ -287,6 +296,15 @@
     "wayland",
     "x11"
    ]
+  },
+  {
+   "name": "FolderWidget",
+   "url": "https://github.com/pzwt4cc/FolderWidget",
+   "text": "Smartphone-style app folder desktop widget for Serpantinum",
+   "fork": false,
+   "stars": 0,
+   "language": "QML",
+   "topics": []
   },
   {
    "name": "mirlum",
