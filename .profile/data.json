@@ -1,5 +1,5 @@
 {
- "key": "9d53486b",
+ "key": "13a2810d",
  "stars": 7,
  "contributions": 1014,
  "repos": 60,
@@ -128,15 +128,19 @@
    {
     "c": 0,
     "day": 30,
+    "today": false
+   },
+   {
+    "c": 0,
+    "day": 31,
     "today": true
    },
-   null,
    null,
    null
   ]
  ],
  "streak": {
-  "current": 1,
+  "current": 0,
   "longest": 14
  },
  "pins": [
@@ -206,35 +210,6 @@
    "text": "",
    "fork": false,
    "stars": 3,
-   "language": "Rust",
-   "topics": []
-  },
-  {
-   "name": "mirlum",
-   "url": "https://github.com/pzwt4cc/mirlum",
-   "text": "Minimalist browser for Linux, Windows, and Android with built-in ad and tracker blocking.",
-   "fork": false,
-   "stars": 0,
-   "language": "Rust",
-   "topics": [
-    "adblock",
-    "android",
-    "browser",
-    "geckoview",
-    "jetpack-compose",
-    "kotlin",
-    "linux",
-    "privacy",
-    "rust",
-    "svelte"
-   ]
-  },
-  {
-   "name": "hakura",
-   "url": "https://github.com/pzwt4cc/hakura",
-   "text": "Lightweight native GUI app store and package manager for Arch-based Linux distributions.",
-   "fork": false,
-   "stars": 0,
    "language": "Rust",
    "topics": []
   }
